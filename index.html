@@ -34,7 +34,7 @@
 <div class="wrap">
   <header>
     <h1><span class="brand">Duebell Asset</span> &mdash; プライバシーポリシー / Privacy Policy</h1>
-    <div class="meta">最終更新日 / Last updated: 2026-11-17 ・ 発行者 / Publisher: <strong>G-Works</strong></div>
+    <div class="meta">最終更新日 / Last updated: 2026-12-14 ・ 発行者 / Publisher: <strong>G-Works</strong></div>
   </header>
 
   <!-- ================= 日本語 ================= -->
@@ -52,6 +52,7 @@
         <li>現物の情報（管理番号、名称、種類、設置場所、部署、取得日、ラベル印刷・棚卸の記録）と帳簿の資産との紐づけ</li>
         <li>償却資産申告の提出状況と提出した明細、補助金（名称・交付日・交付額・処分制限の満了日）、修繕判定の回答と結果</li>
         <li>償却率表・金額の基準・勘定科目・仕訳 CSV の列の設定など、利用者が入れた設定</li>
+        <li>変更履歴（変更した日時、変更した PC の Windows のユーザー名とパソコン名、変更した資産と項目、変更前と変更後の値）。社内で「いつ誰が何を変えたか」を確かめるためだけに使います</li>
         <li>自動・手動のバックアップ（データベースと同じ場所の <code>backup</code> フォルダ）</li>
       </ul>
     </li>
@@ -69,11 +70,15 @@
   <p>Microsoft Store 版では、試用期間とライセンスの確認、および購入を Windows と Microsoft Store の仕組みを通じて行います。これに伴う情報の取り扱いは <a href="https://privacy.microsoft.com/privacystatement">Microsoft のプライバシーに関する声明</a>に従います。</p>
   <p>［ヘルプ］＞［Duebell シリーズのアプリ］から姉妹アプリを選んだときは、そのアプリの Microsoft Store のページを Microsoft Store アプリ（開けないときは既定のブラウザー）で開きます。ページのアドレスには、本アプリから開いたことを示す目印（<code>cid=assetapp</code>）が付き、開発者は Microsoft の集計でその回数だけを知ることができます（個人を特定する情報は含まれません）。［ヘルプ］＞［G-Works のサイト（シリーズのアプリの一覧）］を選んだときは、開発者の製品サイト（<code>https://gworks-site.g-works-902.workers.dev/</code>）を既定のブラウザーで開きます。どちらも利用者が選んだときだけ開き、本アプリからそのページへ情報を送ることはありません。</p>
 
+  <h3>3b. AI 連携（MCP）</h3>
+  <p>本アプリには、AI アシスタント（Claude Desktop など）から台帳を読むための補助プログラム（duebell-asset-mcp.exe）が含まれます。このプログラムは、利用者が自分で AI アシスタントに登録したときだけ、その AI アシスタントによって同じパソコンの中で起動されます。このプログラム自身はインターネットに接続せず、G-Works を含む外部に何も送信しません。</p>
+  <p>このプログラムは、本アプリのデータベース（利用者が引数で指定したもの、または本アプリが最後に開いたもの）を<strong>読み取り専用で</strong>開き、AI アシスタントの問い合わせに応じて、帳簿の資産と減価償却・年度確定の値、紐づく現物と棚卸の結果、償却資産申告の明細と状況、補助金と処分制限、要対応と決算の残り作業、変更履歴を、同じパソコンの中でその AI アシスタントに返します（台帳を書き換えることはなく、編集のロックも取りません）。利用者が AI アシスタントを通じて頼んだときだけ、印刷用 HTML を本アプリの書き出しのフォルダ（<code>ドキュメント\DuebellAsset</code> の下。利用者が引数で指定した場合はその場所）に書き出します（同じ名前のファイルは上書きしません）。そのため、AI アシスタントへ返す結果には、資産番号・資産の名称・取得価額などの金額・設置場所・申告先の市町村・補助金の名称と交付元・備考・売却額・変更した人や編集中の人の Windows のユーザー名とパソコン名が含まれることがあります。<strong>AI アシスタントは、利用者とのやり取りや受け取った結果をその提供元（Claude の場合は Anthropic）のサーバーへ送ることがあり、その情報はその提供元の定めに従って扱われます。</strong>G-Works はその情報を受け取りません。AI アシスタントに何を渡すかは、利用者（会社）の判断によります。</p>
+
   <h3>4. 第三者への提供</h3>
   <p>本アプリはデータを収集しないため、いかなるデータも第三者へ販売・提供・開示しません。</p>
 
   <h3>5. 書き出し機能について</h3>
-  <p>CSV・印刷用 HTML・仕訳 CSV への書き出しは、利用者が明示的に操作したときにのみ実行され、書き出し先は利用者が指定した場所（印刷用 HTML は一時フォルダ）です。本アプリが自動で送信することはありません。</p>
+  <p>CSV・印刷用 HTML・仕訳 CSV への書き出しは、利用者が明示的に操作したとき（AI 連携では、利用者が AI アシスタントを通じて頼んだとき）にのみ実行され、書き出し先は利用者が指定した場所（印刷用 HTML は一時フォルダ）です。本アプリが自動で送信することはありません。</p>
 
   <h3>6. データの保存期間と削除</h3>
   <p>データは、利用者が削除するまで保存されます。本アプリをアンインストールしても、業務データを失わないようデータベースとバックアップ（「ドキュメント」フォルダの <code>DuebellAsset</code>）は残ります。不要になったら利用者がフォルダごと削除してください。設定ファイルはアンインストール時に削除されます。</p>
@@ -108,6 +113,7 @@
         <li>Physical items (asset number, name, type, location, department, acquisition date, label printing and stocktakes) and their links to book assets</li>
         <li>Tax return states and the lines filed, subsidies (name, grant date, amount, end of the restriction), repair-or-improvement answers and results</li>
         <li>Your settings: the rate table, amount limits, accounts, the columns of the journal CSV</li>
+        <li>The change history (the time, the Windows user name and computer name of the PC that made the change, the asset and field, the value before and after), used only to show your company who changed what and when</li>
         <li>Automatic and manual backups (a <code>backup</code> folder next to the database)</li>
       </ul>
     </li>
@@ -125,11 +131,15 @@
   <p>In the Microsoft Store version, the trial period, the licence check and purchases are handled by Windows and the Microsoft Store; the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a> applies.</p>
   <p>When you choose one of our other apps under [Help] &gt; [Duebell series apps], the App opens its Microsoft Store page in the Microsoft Store app (or in your default browser if the Store app cannot be opened). The page address carries a tag showing that it was opened from the App (<code>cid=assetapp</code>), so the developer can see in Microsoft's statistics how many times this happened, and nothing that identifies you. When you choose [Help] &gt; [G-Works website], the App opens the developer's product website (<code>https://gworks-site.g-works-902.workers.dev/</code>) in your default browser. Both open only when you choose them, and the App sends no information to these pages.</p>
 
+  <h3>3b. AI connection (MCP)</h3>
+  <p>The App includes a helper program (duebell-asset-mcp.exe) that lets AI assistants such as Claude Desktop read the ledger. It runs only when you register it in an AI assistant yourself, started by that assistant on the same PC. The helper itself does not connect to the internet and sends nothing to anyone, G-Works included.</p>
+  <p>The helper opens the App's database (the one given in its arguments, or the one the App opened last) <strong>read-only</strong> and, when the AI assistant asks, returns the book assets with depreciation and closed values, the linked items with stocktake results, tax return lines and states, subsidies and their restrictions, the attention list and year-end steps, and the change history to that assistant on the same PC (it never changes the ledger and never takes the edit lock). Only when you ask through the AI assistant, it writes printable HTML into the App's export folder (under <code>Documents\DuebellAsset</code>, or the folder given in its arguments; an existing file is never overwritten). The results returned to the AI assistant may therefore include asset numbers and names, costs and other amounts, locations, municipalities, subsidy names and grantors, notes, proceeds of disposals, and the Windows user name and computer name of whoever made a change or is editing. <strong>The AI assistant may send your conversation and the results it receives to its provider's servers (Anthropic for Claude), where they are handled under that provider's terms.</strong> G-Works receives none of it. What to give an AI assistant is your (your company's) decision.</p>
+
   <h3>4. Sharing with third parties</h3>
   <p>Because the App does not collect data, it does not sell, share or disclose any data to third parties.</p>
 
   <h3>5. Export features</h3>
-  <p>Export to CSV, printable HTML and journal CSV runs only when you ask for it, and writes to the location you choose (printable HTML goes to the temporary folder). The App never transmits anything.</p>
+  <p>Export to CSV, printable HTML and journal CSV runs only when you ask for it (through the AI assistant, for the AI connection), and writes to the location you choose (printable HTML goes to the temporary folder). The App never transmits anything.</p>
 
   <h3>6. Retention and deletion</h3>
   <p>Data is kept until you delete it. Uninstalling the App leaves the database and backups (the <code>DuebellAsset</code> folder in Documents) in place so that business data is not lost; delete the folder when you no longer need it. The settings file is removed with the App.</p>
